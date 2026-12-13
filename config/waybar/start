@@ -1,0 +1,26 @@
+#!/bin/sh
+# A transient unit per process keeps repeated launches from duplicating applets.
+set -eu
+# Share the Hyprland Qt theme with D-Bus and systemd-activated applications.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP || true
+if [ "${QT_QPA_PLATFORMTHEME:-}" = qtengine ]; then
+    dbus-update-activation-environment --systemd QT_QPA_PLATFORMTHEME || true
+fi
+launch() {
+    name=$1
+    shift
+    if systemctl --user is-active --quiet "desktop-$name.service"; then return; fi
+    if [ "$name" != quickshell ] && pgrep -u "$(id -u)" -x "$name" >/dev/null; then return; fi
+    systemd-run --user --collect --unit="desktop-$name" --property=PartOf=graphical-session.target \
+        --setenv=WAYLAND_DISPLAY --setenv=HYPRLAND_INSTANCE_SIGNATURE --setenv=XDG_CURRENT_DESKTOP \
+        --property=Restart=on-failure --property=RestartSec=3 "$@"
+}
+if systemctl --user is-active --quiet skwd-daemon.service; then
+    echo "Existing skwd-daemon detected. See README for skwd-walld setup." >&2
+else
+    systemctl --user start skwd-walld.service || echo "Wallpaper service unavailable" >&2
+fi
+launch quickshell /usr/bin/qs -n -c desktop
+launch waybar /usr/bin/waybar
+launch qlipper /usr/bin/qlipper
+launch blueman-applet /usr/bin/blueman-applet

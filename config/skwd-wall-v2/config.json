@@ -1,0 +1,29 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "enabled": true,
+      "displayMode": "slices",
+      "startPosition": "applied"
+    }
+  },
+  "features": {
+    "matugen": true
+  },
+  "general": {
+    "closeOnSelection": true,
+    "randomRotate": false
+  },
+  "theme": {
+    "authority": "skwd",
+    "engine": "matugen",
+    "policy": "wallpaper",
+    "targets": []
+  },
+  "paper": {
+    "wallpaperLayer": "background"
+  },
+  "transition": {
+    "enabled": true
+  },
+  "postProcessing": []
+}

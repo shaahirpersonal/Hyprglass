@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.tar.gz
+.config/
+.env
+.DS_Store
+config/hypr/theme/overrides.json
+config/kitty/fastfetch/images/
+backup*/

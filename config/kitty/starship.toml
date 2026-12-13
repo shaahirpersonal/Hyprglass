@@ -1,0 +1,54 @@
+# Join each segment to the last visible one, including outside Git projects.
+add_newline = false
+format = '[](blue)$username$directory$git_branch$git_status$python$nodejs$rust$golang$cmd_duration$battery[](fg:prev_bg)$line_break$character'
+
+[username]
+show_always = true
+format = '[󰣇 $user ](bg:blue fg:black bold)'
+
+[directory]
+format = '[](fg:prev_bg bg:yellow)[ $path$read_only ](bg:yellow fg:black)'
+truncation_length = 3
+truncation_symbol = '…/'
+read_only = ' 󰌾'
+
+[git_branch]
+symbol = ' '
+format = '[](fg:prev_bg bg:green)[ $symbol$branch ](bg:green fg:black)'
+truncation_length = 22
+
+[git_status]
+format = '([$all_status$ahead_behind ](bg:green fg:black))'
+
+[python]
+format = '[](fg:prev_bg bg:cyan)[  $version( $virtualenv) ](bg:cyan fg:black)'
+
+[nodejs]
+format = '[](fg:prev_bg bg:cyan)[  $version ](bg:cyan fg:black)'
+
+[rust]
+format = '[](fg:prev_bg bg:cyan)[  $version ](bg:cyan fg:black)'
+
+[golang]
+format = '[](fg:prev_bg bg:cyan)[  $version ](bg:cyan fg:black)'
+
+[cmd_duration]
+min_time = 2000
+format = '[](fg:prev_bg bg:purple)[ 󱎫 $duration ](bg:purple fg:black)'
+
+[battery]
+disabled = false
+format = '[](fg:prev_bg bg:bright-black)[ $symbol$percentage ]($style)'
+full_symbol = '󰁹 '
+charging_symbol = '󰂄 '
+discharging_symbol = '󰁾 '
+paused_symbol = '󰂁 '
+unknown_symbol = '󰁹 '
+
+[[battery.display]]
+threshold = 100
+style = 'bg:bright-black fg:black'
+
+[character]
+success_symbol = '[➜](bold yellow)'
+error_symbol = '[➜](bold red)'

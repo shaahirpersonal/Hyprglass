@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+args=()
+case "${1:-}" in
+    region)
+        geometry=$(slurp) || exit 0
+        [[ -n $geometry ]] || exit 0
+        args=(-g "$geometry")
+        ;;
+    full) ;;
+    *) exit 2 ;;
+esac
+
+dir="$HOME/Pictures/Screenshots"
+mkdir -p "$dir"
+tmp=$(mktemp "$dir/.capture-XXXXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+grim "${args[@]}" - > "$tmp"
+[[ -s $tmp ]] || exit 1
+file="$dir/$(date +%Y-%m-%d_%H-%M-%S-%N).png"
+mv -- "$tmp" "$file"
+trap - EXIT
+wl-copy --type image/png < "$file"

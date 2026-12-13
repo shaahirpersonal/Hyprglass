@@ -1,0 +1,6 @@
+hl.on("hyprland.start", function()
+	hl.exec_cmd('test ! -x /usr/lib/pam_kwallet_init || /usr/lib/pam_kwallet_init')
+	hl.exec_cmd("$HOME/.config/hypr/theme/start.sh")
+	hl.exec_cmd("$HOME/.config/waybar/start")
+	hl.exec_cmd("$HOME/.config/hypr/scripts/session-check --login")
+end)

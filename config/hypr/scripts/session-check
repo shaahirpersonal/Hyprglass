@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Take one snapshot after startup. No clipboard, notification or window contents.
+set -eu
+if [[ ${1:-} == --login ]]; then
+    sleep 20
+    dir="${XDG_STATE_HOME:-$HOME/.local/state}/hypr"
+    mkdir -p "$dir"
+    exec > "$dir/desktop-login.log" 2>&1
+fi
+date -Is
+result=0
+check() {
+    if "$@" ; then return; fi
+    echo "CHECK FAILED: $*"
+    result=1
+}
+single() {
+    local count
+    count=$(pgrep -u "$UID" "$@" -c || true)
+    echo "${*: -1} count=$count"
+    [[ $count == 1 ]]
+}
+for name in waybar qlipper blueman-applet skwd-walld; do check single -x "$name"; done
+check single -f '^(/usr/bin/)?qs .*(-c|--config) desktop( |$)'
+check single -f '^(/usr/bin/)?python3 .*[/]hypr/theme/sync.py --watch$'
+for unit in desktop-quickshell desktop-waybar desktop-qlipper desktop-blueman-applet hypr-wallpaper-theme skwd-walld; do
+    echo "$unit"
+    check systemctl --user is-active --quiet "$unit.service"
+    systemctl --user show "$unit.service" -p MainPID -p NRestarts
+done
+owner=$(busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetConnectionUnixProcessID s org.freedesktop.Notifications || true)
+check test "$owner" = "u $(systemctl --user show desktop-quickshell.service -p MainPID --value)"
+check timeout 4 qs -c desktop ipc call desktop active
+errors=$(hyprctl configerrors)
+check test -z "$errors"
+hyprctl getoption decoration:blur:passes
+if ((result == 0)); then echo 'Desktop checks passed'; fi
+exit "$result"

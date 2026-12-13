@@ -1,0 +1,4 @@
+singleton Theme 1.0 Theme.qml
+GlassButton 1.0 GlassButton.qml
+GlassPanel 1.0 GlassPanel.qml
+UiText 1.0 UiText.qml

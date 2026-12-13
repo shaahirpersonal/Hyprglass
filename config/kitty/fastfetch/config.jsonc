@@ -1,0 +1,17 @@
+{
+    "display": {
+        "separator": "  ",
+        "color": { "keys": "blue", "title": "magenta" }
+    },
+    "modules": [
+        "title",
+        { "type": "os", "key": "󰣇  OS", "format": "{3}" },
+        { "type": "kernel", "key": "  Kernel", "format": "{2}" },
+        { "type": "wm", "key": "  WM" },
+        { "type": "shell", "key": "  Shell" },
+        { "type": "terminal", "key": "  Term" },
+        { "type": "memory", "key": "󰍛  RAM" },
+        { "type": "uptime", "key": "󰅐  Uptime" },
+        { "type": "colors", "symbol": "circle", "block": { "range": [0, 7] } }
+    ]
+}

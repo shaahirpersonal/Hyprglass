@@ -1,0 +1,111 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "fixed-center": true,
+  "exclusive": true,
+  "reload_style_on_change": true,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["group/status", "bluetooth", "network", "network#wifi", "battery", "custom/bell", "custom/power"],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "sort-by": "number",
+    "on-click": "activate",
+    "disable-scroll": true,
+    "show-special": false,
+    "tooltip": true,
+    "tooltips": { "default": "{windows}", "empty": "" },
+    "format-window-separator": "\n",
+    "window-rewrite-default": "{class}",
+    "window-rewrite": {
+      "title<.+>": "{class}  ·  {title}"
+    }
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 28,
+    "separate-outputs": true,
+    "tooltip": false
+  },
+  "clock": {
+    "format": "{:%a, %d %b  •  %I:%M %p}",
+    "tooltip": false,
+    "on-click": "qs -c desktop ipc call desktop toggle calendar"
+  },
+  "group/status": {
+    "orientation": "horizontal",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 210,
+      "transition-left-to-right": false
+    },
+    "modules": ["custom/reveal", "tray", "custom/clipboard"]
+  },
+  "custom/reveal": {
+    "format": "  ",
+    "tooltip-format": "Toggle system tray"
+  },
+  "tray": {
+    "icon-size": 17, "spacing": 9, "show-passive-items": false,
+    "icons": { "qlipper": false, "blueman": false }
+  },
+  "custom/clipboard": {
+    "format": "󰅌",
+    "tooltip-format": "Toggle Qlipper",
+    "on-click": "busctl --user call org.qlipper /org/qlipper org.qlipper show"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-no-controller": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth  •  {status}",
+    "tooltip-format-connected": "Bluetooth  •  {num_connections} connected",
+    "on-click": "qs -c desktop ipc call desktop toggle bluetooth"
+  },
+  "network": {
+    "interface": "en*",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "",
+    "format-linked": "",
+    "tooltip-format": "{ifname}  {ipaddr}",
+    "on-click": "nm-connection-editor"
+  },
+  "network#wifi": {
+    "interface": "wl*",
+    "format-wifi": "{icon}",
+    "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+    "format-disconnected": "󰤭",
+    "format-disabled": "󰤭",
+    "tooltip-format-wifi": "{essid}  •  {signalStrength}%\n{ipaddr}",
+    "tooltip-format-disconnected": "Wi-Fi disconnected  •  Manage connections",
+    "on-click": "qs -c desktop ipc call desktop toggle network",
+    "on-click-right": "nm-connection-editor"
+  },
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-full": "󰁹  {capacity}%",
+    "format-icons": ["󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"],
+    "tooltip-format": "{timeTo}  {power:.1f} W"
+  },
+  "custom/bell": {
+    "format": "󰂚",
+    "tooltip-format": "Notifications  •  Right-click for Do Not Disturb",
+    "on-click": "qs -c desktop ipc call notifications toggle",
+    "on-click-right": "qs -c desktop ipc call notifications toggleQuiet"
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "tooltip-format": "Power menu",
+    "on-click": "qs -c desktop ipc call desktop toggle power"
+  }
+}

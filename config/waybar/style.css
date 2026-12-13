@@ -1,0 +1,80 @@
+@import "colors.css";
+
+* {
+  font-family: "Inter", "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+window#waybar { background: transparent; color: @on_surface; }
+.modules-left, .modules-center, .modules-right {
+  background: alpha(@surface_container_lowest, 0.54);
+  border-radius: 26px;
+}
+.modules-left { padding: 0 4px; }
+.modules-center { padding: 0 17px; }
+.modules-right { padding: 0 6px 0 10px; }
+#workspaces button {
+  background: transparent;
+  border-radius: 16px;
+  margin: 4px 1px;
+  padding: 0;
+  min-width: 28px;
+  color: @on_surface_variant;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+#workspaces button.empty { color: @on_surface_variant; }
+#workspaces button:hover, #custom-power:hover, #custom-bell:hover, #network:hover, #bluetooth:hover, #custom-clipboard:hover, #custom-reveal:hover {
+  background: alpha(@primary, 0.16);
+  color: @primary;
+}
+#workspaces button.active { background: @primary; color: @on_primary; }
+#workspaces button.urgent { background: @error; color: @on_error; }
+#window {
+  margin: 9px 11px 9px 6px;
+  padding-left: 4px;
+  font-size: 12px;
+}
+window#waybar.empty #window { margin: 0; padding: 0; border: none; }
+#clock { color: @on_surface; font-weight: 600; }
+#tray { margin: 0 8px 0 4px; }
+#tray > .needs-attention { background: alpha(@error, 0.3); border-radius: 10px; }
+#bluetooth, #custom-clipboard, #network, #custom-bell, #custom-power {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 17px;
+  padding: 0 7px;
+  margin: 4px 0;
+  border-radius: 16px;
+  color: @primary;
+}
+#bluetooth.off, #bluetooth.disabled, #network.disconnected, #network.disabled { color: @on_surface_variant; }
+#battery { margin: 0 8px; font-weight: 600; }
+#battery.charging, #battery.warning, #custom-power { color: @tertiary; }
+#battery.critical:not(.charging) { color: @error; }
+#custom-bell { color: @on_surface; }
+tooltip, menu {
+  background: alpha(@surface_container, 0.82);
+  color: @on_surface;
+  border: 1px solid @outline_variant;
+  border-radius: 12px;
+  padding: 6px;
+}
+tooltip label, menuitem { color: @on_surface; padding: 5px 8px; }
+menuitem:hover { background: @primary_container; border-radius: 7px; }
+
+#custom-reveal {
+  color: @primary;
+  min-width: 25px;
+  margin: 5px 0;
+  border-radius: 15px;
+  background-image: -gtk-recolor(url("down-symbolic.svg"));
+  background-position: center;
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+}
+.expanded #custom-reveal, #custom-reveal.expanded {
+  background-image: -gtk-recolor(url("left-symbolic.svg"));
+}

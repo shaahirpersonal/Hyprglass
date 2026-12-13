@@ -1,0 +1,3 @@
+qtengine
+darkly-bin
+adw-gtk-theme-git
