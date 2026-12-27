@@ -70,7 +70,7 @@ A bundled palette keeps the UI usable before the first selection. Wallpapers and
 
 ## Customize and troubleshoot
 
-Notes autosave as unencrypted text in `~/.local/state/hyprglass/notes.json` (or `$XDG_STATE_HOME/hyprglass/notes.json`). The first launch imports the previous `notes.txt` as note 1 and leaves the original intact. They stay outside the repository and installer backups. Hovering leaves keyboard focus in the current app until you click the editor.
+Notes autosave as unencrypted text in `~/.local/state/hyprglass/notes.json` (or `$XDG_STATE_HOME/hyprglass/notes.json`). The first launch imports the previous `notes.txt` as note 1 and leaves the original intact. They stay outside the repository and installer backups. Notes stay hidden in fullscreen. Moving away immediately retracts the preview. Click inside to keep editing until you press Escape or click outside.
 
 - **Hardware** — The installer looks for a connected Ethernet interface, a wireless interface and a system battery. Adjust `~/.config/waybar/config.jsonc` after swapping adapters. Brightness uses the backlight class and needs a supported device with user permissions. External monitor brightness may require separate tools.
 - **Input** — Edit `~/.config/hypr/hyprland.lua` for the keyboard layout and monitor overrides. Edit `modules/keybindings.lua` for shortcuts. Alt + digits takes precedence over browser tab shortcuts.

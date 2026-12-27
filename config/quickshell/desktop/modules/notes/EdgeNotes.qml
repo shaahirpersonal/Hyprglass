@@ -15,9 +15,10 @@ PanelWindow {
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "desktop-notes"
-    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: editing ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    visible: PopupState.current === ""
+    readonly property var monitor: Hyprland.monitorFor(screen)
+    visible: PopupState.current === "" && !monitor?.activeWorkspace?.hasFullscreen
     mask: Region { width: notes.shown ? notes.width : 4; height: notes.height }
 
     property bool shown: false
@@ -54,11 +55,17 @@ PanelWindow {
         Qt.callLater(() => tabs.positionViewAtIndex(selected, ListView.Contain))
     }
     function dismiss() {
-        hide.stop()
         save()
         editing = false
         shown = false
     }
+    onShownChanged: {
+        slide.stop()
+        slide.duration = shown ? Theme.enter : 95
+        slide.to = shown ? 10 : -card.width - 1
+        slide.start()
+    }
+    NumberAnimation { id: slide; target: card; property: "x"; easing.type: Easing.OutCubic }
     onVisibleChanged: if (!visible && shown) dismiss()
     // Let the click that activates the editor finish before grabbing outside clicks.
     Timer { id: armGrab; interval: 90; running: notes.editing }
@@ -68,18 +75,10 @@ PanelWindow {
         onCleared: if (notes.editing) notes.dismiss()
     }
     HoverHandler {
-        id: hover
         onHoveredChanged: {
-            if (hovered && notes.visible) {
-                hide.stop()
-                notes.shown = true
-            } else if (!notes.editing) hide.restart()
+            if (hovered && notes.visible) notes.shown = true
+            else if (!notes.editing) notes.shown = false
         }
-    }
-    Timer {
-        id: hide
-        interval: 400
-        onTriggered: if (!hover.hovered && !notes.editing) notes.dismiss()
     }
 
     // Keep the scratchpad outside the configuration and out of process arguments.
@@ -122,16 +121,10 @@ PanelWindow {
         width: parent.width - 12
         height: parent.height - 2
         y: 1
-        x: notes.shown ? 10 : -width - 1
+        x: -width - 1
         radius: Theme.radius
         color: Qt.alpha(Theme.glass, 0.86)
         border.color: Theme.stroke
-        Behavior on x {
-            NumberAnimation {
-                duration: notes.shown ? Theme.enter : Theme.leave
-                easing.type: notes.shown ? Easing.OutCubic : Easing.InCubic
-            }
-        }
         UiText {
             id: mark
             x: 18
