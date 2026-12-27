@@ -24,12 +24,34 @@ PanelWindow {
     property bool editing: false
     property bool ready: false
     property bool dirty: false
+    property var pages: []
+    property int selected: 0
+    property bool switching: false
     property string problem: ""
     readonly property string folder: (Quickshell.env("XDG_STATE_HOME") ||
                                        Quickshell.env("HOME") + "/.local/state") + "/hyprglass"
 
     function save() {
-        if (ready && dirty) storage.setText(editor.text)
+        autosave.stop()
+        if (ready && dirty) storage.setText(JSON.stringify(pages))
+    }
+    function selectNote(index) {
+        if (!ready) return
+        if (index === pages.length) {
+            pages = pages.concat([""])
+            dirty = true
+        }
+        save()
+        if (index !== selected) {
+            switching = true
+            selected = index
+            editor.text = pages[index]
+            editor.cursorPosition = editor.length
+            switching = false
+        }
+        editing = true
+        editor.forceActiveFocus()
+        Qt.callLater(() => tabs.positionViewAtIndex(selected, ListView.Contain))
     }
     function dismiss() {
         hide.stop()
@@ -62,10 +84,10 @@ PanelWindow {
 
     // Keep the scratchpad outside the configuration and out of process arguments.
     Process {
-        command: ["sh", "-c", 'umask 077; mkdir -p "$1" && : >> "$1/notes.txt"', "notes", notes.folder]
+        command: ["python3", Quickshell.shellPath("modules/notes/prepare.py"), notes.folder]
         running: true
         onExited: code => {
-            if (code === 0) storage.path = notes.folder + "/notes.txt"
+            if (code === 0) storage.path = notes.folder + "/notes.json"
             else notes.problem = "Storage unavailable"
         }
     }
@@ -75,8 +97,16 @@ PanelWindow {
         blockWrites: true
         onLoaded: {
             if (notes.ready) return
-            editor.text = text()
-            notes.ready = true
+            try {
+                const data = JSON.parse(text())
+                if (!Array.isArray(data) || !data.length || !data.every(page => typeof page === "string"))
+                    throw new Error("Invalid note list")
+                notes.pages = data
+                editor.text = data[0]
+                notes.ready = true
+            } catch (error) {
+                notes.problem = "Invalid notes file"
+            }
         }
         onLoadFailed: notes.problem = "Could not read note"
         onSaved: {
@@ -137,10 +167,52 @@ PanelWindow {
             color: notes.problem ? Theme.danger : Theme.muted
             font.pixelSize: 11
         }
+        ListView {
+            id: tabs
+            x: 14
+            y: 48
+            height: 30
+            width: Math.min(contentWidth, parent.width - 64)
+            orientation: ListView.Horizontal
+            spacing: 5
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            model: notes.pages.length
+            delegate: GlassButton {
+                required property int index
+                width: 34
+                height: 30
+                horizontalPadding: 0
+                text: String(index + 1)
+                Accessible.name: "Note " + text
+                checked: notes.selected === index
+                onClicked: notes.selectNote(index)
+            }
+            WheelHandler {
+                target: null
+                onWheel: event => {
+                    const delta = event.angleDelta.y || event.angleDelta.x
+                    tabs.contentX = Math.max(0, Math.min(tabs.contentWidth - tabs.width,
+                                                        tabs.contentX - Math.sign(delta) * 78))
+                }
+            }
+        }
+        GlassButton {
+            anchors.left: tabs.right
+            anchors.leftMargin: 5
+            y: tabs.y
+            width: 30
+            height: 30
+            iconOnly: true
+            text: "+"
+            Accessible.name: "Add note"
+            enabled: notes.ready
+            onClicked: notes.selectNote(notes.pages.length)
+        }
         Rectangle {
             anchors.fill: parent
             anchors.margins: 12
-            anchors.topMargin: 51
+            anchors.topMargin: 87
             radius: 14
             color: Theme.card
             border.color: notes.editing ? Theme.stroke : "transparent"
@@ -169,7 +241,8 @@ PanelWindow {
                         notes.editing = true
                         forceActiveFocus()
                     }
-                    onTextChanged: if (notes.ready) {
+                    onTextChanged: if (notes.ready && !notes.switching) {
+                        notes.pages[notes.selected] = text
                         notes.dirty = true
                         autosave.restart()
                     }
