@@ -12,6 +12,7 @@ import "modules/power"
 import "modules/network"
 import "modules/bluetooth"
 import "modules/osd"
+import "modules/notes"
 
 ShellRoot {
     NotificationCenter {}
@@ -21,6 +22,7 @@ ShellRoot {
     NetworkPanel {}
     BluetoothPanel {}
     EdgeOsd {}
+    EdgeNotes {}
 
     // Coalesce charger events without a polling loop or an extra daemon.
     Connections {

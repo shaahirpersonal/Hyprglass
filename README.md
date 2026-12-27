@@ -4,6 +4,7 @@ A wallpaper-driven Hyprland desktop for Arch Linux. Pick a wallpaper with **Supe
 
 - Three floating Waybar capsules with a centered clock, window title and collapsible tray
 - Quickshell app search, calculator, calendar, notifications, Wi-Fi, Bluetooth and power controls
+- Left-edge notes panel with automatic local saving
 - Right-edge volume and brightness sliders, plus lighter effects on battery
 - Kitty with Fish, Starship, battery percentage, Fastfetch, Zoxide, Eza and Bat
 - Region and full-screen screenshots saved to Pictures/Screenshots and copied to the clipboard
@@ -64,9 +65,12 @@ A bundled palette keeps the UI usable before the first selection. Wallpapers and
 | Three fingers horizontally / up / down | Change workspace / enter fullscreen / exit fullscreen |
 | Clock / bell / right-click bell | Calendar / notification center / Do Not Disturb |
 | Tray triangle / clipboard icon | Expand tray / toggle Qlipper |
+| Hover near the middle of the left edge | View notes. Click inside to edit. Press Escape or click outside to close |
 | Hover near the middle of the right edge | Volume and brightness. Right-click volume to mute |
 
 ## Customize and troubleshoot
+
+Notes are saved as plain text in `~/.local/state/hyprglass/notes.txt` (or `$XDG_STATE_HOME/hyprglass/notes.txt`). They stay outside the repository and installer backups. Hovering leaves keyboard focus in the current app until you click the editor.
 
 - **Hardware** — The installer looks for a connected Ethernet interface, a wireless interface and a system battery. Adjust `~/.config/waybar/config.jsonc` after swapping adapters. Brightness uses the backlight class and needs a supported device with user permissions. External monitor brightness may require separate tools.
 - **Input** — Edit `~/.config/hypr/hyprland.lua` for the keyboard layout and monitor overrides. Edit `modules/keybindings.lua` for shortcuts. Alt + digits takes precedence over browser tab shortcuts.

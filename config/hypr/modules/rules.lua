@@ -37,7 +37,7 @@ hl.window_rule({
 -- Blur only the painted capsules. Keep the gaps clear.
 hl.layer_rule({
     name = "desktop-glass",
-    match = { namespace = "^(waybar|desktop-(notifications|toast|launcher|calendar|power|network|bluetooth|osd))$" },
+    match = { namespace = "^(waybar|desktop-(notifications|toast|launcher|calendar|power|network|bluetooth|notes|osd))$" },
     blur = true,
     ignore_alpha = 0.12,
     blur_popups = true,
