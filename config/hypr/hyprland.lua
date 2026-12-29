@@ -37,6 +37,7 @@ hl.config({
 require("modules.appearance")
 require("modules.animations")
 require("modules.rules")
+require("modules.games")
 require("modules.gestures")
 require("modules.keybindings")
 require("modules.autostart")

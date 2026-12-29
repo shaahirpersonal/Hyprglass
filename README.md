@@ -68,6 +68,12 @@ A bundled palette keeps the UI usable before the first selection. Wallpapers and
 | Hover near the middle of the left edge | Click + to create a note or a number to switch. Scroll the tab row for older notes. Press Escape or click outside to close |
 | Hover near the middle of the right edge | Volume and brightness. Right-click volume to mute |
 
+## Fullscreen games
+
+Steam windows with a numeric `steam_app_` class and Gamescope windows open fullscreen. Common launcher and crash reporter titles are excluded. Press **Super + F** to leave fullscreen.
+
+For a game with a different identifier, run `hyprctl clients` while it is open. Find the game window’s `initialClass` and add a pattern to the list in [games.lua](config/hypr/modules/games.lua). For example, use `"MyGame[.]exe",` for `MyGame.exe`. Edit the installed copy in `~/.config/hypr/modules/games.lua`, reload with `hyprctl reload config-only`, and reopen the game. These rules apply when windows are created.
+
 ## Customize and troubleshoot
 
 Notes autosave as unencrypted text in `~/.local/state/hyprglass/notes.json` (or `$XDG_STATE_HOME/hyprglass/notes.json`). The first launch imports the previous `notes.txt` as note 1 and leaves the original intact. They stay outside the repository and installer backups. Notes stay hidden in fullscreen. Moving away immediately retracts the preview. Click inside to keep editing until you press Escape or click outside.
